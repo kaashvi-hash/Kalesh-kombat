@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Big Shoulders Display', Impact, sans-serif;
+  --font-ui: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Kalesh Kombat AAA Palette */
+  --kk-bg: #09090D;
+  --kk-crimson: #8D101C;
+  --kk-crimson-bright: #B81A28;
+  --kk-gold: #C6A45B;
+  --kk-gold-light: #E4C989;
+  --kk-ivory: #E8E5DF;
+  --kk-steel: #292932;
+  --kk-steel-deep: #14141A;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--kk-bg);
+  color: var(--kk-ivory);
+  font-family: var(--font-body);
+  overflow: hidden;
+  user-select: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Engraved metallic bevel utilities */
+.kk-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #A31624 0%, #7C0D18 100%);
+  border: 1px solid rgba(198, 164, 91, 0.55);
+  box-shadow: 0 10px 30px rgba(141, 16, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, filter 180ms ease;
+}
+
+.kk-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(228, 201, 137, 0.22) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kk-btn-primary:hover::after {
+  transform: translateX(110%);
+}
+
+.kk-btn-primary:hover {
+  border-color: var(--kk-gold-light);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.kk-btn-primary:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.kk-btn-steel {
+  background: linear-gradient(180deg, rgba(41, 41, 50, 0.88) 0%, rgba(20, 20, 26, 0.94) 100%);
+  border: 1px solid rgba(198, 164, 91, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, background-color 160ms ease;
+}
+
+.kk-btn-steel:hover {
+  border-color: rgba(198, 164, 91, 0.65);
+  background: linear-gradient(180deg, rgba(56, 52, 60, 0.94) 0%, rgba(28, 25, 32, 0.98) 100%);
+  transform: translateX(4px);
+}
+
+.kk-btn-steel:active {
+  transform: translateX(2px) scale(0.99);
+}
+
+.kk-gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 164, 91, 0.65), transparent);
+}
+
+.kk-corner-frame {
+  position: relative;
+}
+.kk-corner-frame::before,
+.kk-corner-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(198, 164, 91, 0.65);
+  border-style: solid;
+}
+.kk-corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.kk-corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.55);
+    filter: blur(4px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(0.97);
+    filter: blur(0px);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes specialCalloutFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ultimatePulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.62;
+    filter: brightness(0.9);
+  }
+}
+
+@keyframes vsLeftIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes vsRightIn {
+  0% {
+    opacity: 0;
+    transform: translateX(80px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes vsEmblemSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes smokeDrift {
+  0% {
+    transform: translate(-6%, 4%) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate(5%, -4%) scale(1.14);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-6%, 4%) scale(1);
+    opacity: 0.28;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(28px);
+    opacity: 0;
+  }
+}
+
+@keyframes heroSwap {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes kkFloorSpin {
+  from {
+    transform: perspective(680px) rotateX(74deg) rotateZ(0deg);
+  }
+  to {
+    transform: perspective(680px) rotateX(74deg) rotateZ(360deg);
+  }
+}
+
+@keyframes kkCardFloat {
+  0%, 100% {
+    transform: translateY(0px) translateZ(26px);
+  }
+  50% {
+    transform: translateY(-7px) translateZ(34px);
+  }
+}
+
+@keyframes kkLogoSheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-screen-in {
+  animation: screenFadeIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-banner-slam {
+  animation: bannerSlam 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-special-flash {
+  animation: specialCalloutFlash 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ultimate-ready {
+  animation: ultimatePulse 1s ease-in-out infinite;
+}
+
+.animate-vs-left {
+  animation: vsLeftIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vs-right {
+  animation: vsRightIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vs-emblem {
+  animation: vsEmblemSlam 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-smoke-drift {
+  animation: smokeDrift 16s ease-in-out infinite;
+}
+
+.animate-hero-swap {
+  animation: heroSwap 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-kk-floor-spin {
+  animation: kkFloorSpin 24s linear infinite;
+}
+
+.animate-kk-card-float {
+  animation: kkCardFloat 5.2s ease-in-out infinite;
+}
+
+.animate-kk-logo-sheen {
+  animation: kkLogoSheen 5.5s ease-in-out infinite;
+}
+
+.kk-3d-title {
+  text-shadow:
+    0 1px 0 #1b1b24,
+    0 2px 0 #15151c,
+    0 3px 0 #101016,
+    0 4px 0 #09090d,
+    0 6px 0 #050508,
+    0 14px 28px rgba(0, 0, 0, 0.92);
+}
+
+.kk-3d-title-crimson {
+  text-shadow:
+    0 1px 0 #6e0c16,
+    0 2px 0 #5b0912,
+    0 3px 0 #48060d,
+    0 4px 0 #350409,
+    0 6px 0 #210205,
+    0 16px 36px rgba(141, 16, 28, 0.62);
+}
+
+/* Custom thin metallic scrollbar */
+.kalesh-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.kalesh-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.kalesh-scroll::-webkit-scrollbar-thumb {
+  background: rgba(198, 164, 91, 0.4);
+  border-radius: 2px;
+}
+.kalesh-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 164, 91, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-in,
+  .animate-banner-slam,
+  .animate-special-flash,
+  .animate-ultimate-ready,
+  .animate-vs-left,
+  .animate-vs-right,
+  .animate-vs-emblem,
+  .animate-smoke-drift,
+  .animate-hero-swap,
+  .animate-kk-floor-spin,
+  .animate-kk-card-float,
+  .animate-kk-logo-sheen {
+    animation: none !important;
+  }
+}

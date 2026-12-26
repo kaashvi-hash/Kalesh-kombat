@@ -1,0 +1,6 @@
+{
+  "name": "Kalesh Kombat",
+  "description": "A chaotic, comedic 2D arcade fighting game featuring six original fighters, five animated Indian battlegrounds, cinematic ultimates, local 2-player mode, and AI combat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

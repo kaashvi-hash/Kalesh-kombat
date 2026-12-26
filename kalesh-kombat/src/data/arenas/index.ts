@@ -1,0 +1,165 @@
+import type { ArenaDef, ArenaId } from '../../types/game';
+
+export const STAGE_WIDTH = 1280;
+export const STAGE_HEIGHT = 720;
+
+export const ARENA_REGISTRY: readonly ArenaDef[] = [
+  {
+    id: 'BUILDING_INSIDE',
+    name: 'BUILDING INSIDE',
+    subtitle: 'Third Floor Corridor',
+    description:
+      'Echoing Indian college hallway lined with classroom doors, mosaic tiles, staircases, wooden benches, and humming tube lights.',
+    hazardName: 'Corridor Bell & Flicker',
+    hazardDesc: 'Periodic bell chime rattles the hallway and briefly flickers the tube lights.',
+    accentColor: '#F59E0B',
+    musicMood: 'corridor',
+    groundYRatio: 0.81,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#1A1C23',
+      skyBottom: '#2B2822',
+      midground: '#3A342B',
+      floorTop: '#4A433A',
+      floorBottom: '#23201C',
+      lighting: '#FCD34D',
+    },
+  },
+  {
+    id: 'BUS',
+    name: 'UNIVERSITY BUS',
+    subtitle: 'Campus Express Shuttle',
+    description:
+      'Packed university shuttle bus lined with student backpacks, campus notice posters, steel grab poles, swinging hand straps, and dusk city lights rushing outside.',
+    hazardName: 'Sudden Campus Turn',
+    hazardDesc: 'The shuttle swerves abruptly around the gate with a horn blast, tilting the bus and sliding both fighters!',
+    accentColor: '#38BDF8',
+    musicMood: 'bus',
+    groundYRatio: 0.83,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#0B1220',
+      skyBottom: '#1C2B40',
+      midground: '#243447',
+      floorTop: '#323842',
+      floorBottom: '#181C22',
+      lighting: '#38BDF8',
+    },
+  },
+  {
+    id: 'OPEN_PLACE',
+    name: 'OPEN PLACE',
+    subtitle: 'Evening Maidan',
+    description:
+      'Wide open dust ground under a dramatic golden sunset, ringed by neighborhood balconies, drifting kites, and hyped onlookers.',
+    hazardName: 'Golden Dust Gust',
+    hazardDesc: 'A swirling breeze sends kites soaring and fires up the cheering perimeter crowd.',
+    accentColor: '#FB923C',
+    musicMood: 'open',
+    groundYRatio: 0.81,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#1E162B',
+      skyBottom: '#9A3412',
+      midground: '#3D2722',
+      floorTop: '#78563A',
+      floorBottom: '#3B281B',
+      lighting: '#FB923C',
+    },
+  },
+  {
+    id: 'UNDERPASS',
+    name: 'UNDERPASS',
+    subtitle: 'Flyover Pillar 07',
+    description:
+      'Brutalist concrete flyover with towering pillars, pools of sodium-amber lamplight, rain puddles, and booming traffic echoes.',
+    hazardName: 'Overhead Truck Rumble',
+    hazardDesc: 'Heavy trucks thunder overhead, shaking dust clouds and sweeping headlight beams.',
+    accentColor: '#EAB308',
+    musicMood: 'underpass',
+    groundYRatio: 0.82,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#0C0F14',
+      skyBottom: '#1E242E',
+      midground: '#262C36',
+      floorTop: '#2E323A',
+      floorBottom: '#12151A',
+      lighting: '#FACC15',
+    },
+  },
+  {
+    id: 'COLLEGE_GROUND',
+    name: 'COLLEGE GROUND',
+    subtitle: 'Main Campus Field',
+    description:
+      'Lush green campus turf framed by red-brick academic wings, festival banners, cricket stumps, and a roar of cheering students.',
+    hazardName: 'Stray Match Football',
+    hazardDesc: 'An errant football occasionally bounces across the turf — kick or dodge it mid-combo!',
+    accentColor: '#10B981',
+    musicMood: 'campus',
+    groundYRatio: 0.81,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#102136',
+      skyBottom: '#335978',
+      midground: '#7C2D12',
+      floorTop: '#1E6B3A',
+      floorBottom: '#103D22',
+      lighting: '#34D399',
+    },
+  },
+  {
+    id: 'CIVIL_LINES',
+    name: 'CIVIL LINES',
+    subtitle: 'Main Heritage Square',
+    description:
+      'Iconic evening boulevard dominated by a towering lit CIVIL LINES landmark sign, colonial streetlamps, lush shade trees, and warm amber reflections.',
+    hazardName: 'Signboard Surge & Breeze',
+    hazardDesc: 'The towering CIVIL LINES lights flare bright gold while an evening gust sweeps glowing leaves across the square.',
+    accentColor: '#E4C989',
+    musicMood: 'open',
+    groundYRatio: 0.81,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#0F1629',
+      skyBottom: '#3B283A',
+      midground: '#2D2532',
+      floorTop: '#3E3A3F',
+      floorBottom: '#18161B',
+      lighting: '#FDE68A',
+    },
+  },
+  {
+    id: 'PRIYAS_HOUSE',
+    name: "PRIYA'S HOUSE",
+    subtitle: 'Fairy-Lit Courtyard',
+    description:
+      'Cozy golden-evening Indian home terrace strung with warm fairy lights, terracotta arches, and potted greens — cheered on by Priya’s cute little sister from the veranda.',
+    hazardName: "Sister's Cheer Boost",
+    hazardDesc: "Priya's cute sister cheers from the balcony, tossing encouraging sparkles and warming up the whole courtyard.",
+    accentColor: '#F472B6',
+    musicMood: 'campus',
+    groundYRatio: 0.81,
+    stageWidth: STAGE_WIDTH,
+    stageHeight: STAGE_HEIGHT,
+    palette: {
+      skyTop: '#24142E',
+      skyBottom: '#6B2F4B',
+      midground: '#4A2C3B',
+      floorTop: '#5E3F39',
+      floorBottom: '#2B1B19',
+      lighting: '#FBCFE8',
+    },
+  },
+];
+
+export function getArenaById(id: ArenaId): ArenaDef {
+  return ARENA_REGISTRY.find((a) => a.id === id) ?? ARENA_REGISTRY[0];
+}
